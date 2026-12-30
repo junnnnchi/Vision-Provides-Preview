@@ -5,4 +5,5 @@ matplotlib>=3.8
 opencv-python-headless>=4.9
 pillow>=10.1
 pandas>=2.0
-ipython>=8
+
+# Colab and Jupyter supply IPython. Keep the host kernel and shell paired.

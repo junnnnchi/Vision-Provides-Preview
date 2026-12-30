@@ -16,7 +16,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--depth-only", action="store_true",
-                       help="Recompute DA3 on the bundled clip and reuse its archived sidewalk scores.")
+                       help="Recompute DA3 on the bundled clip and reuse its saved SAM 3 scores.")
     modes.add_argument("--infer", action="store_true", help="Run DA3 and SAM 3 on a CUDA GPU.")
     parser.add_argument("--video", type=Path, help="Custom constant-frame-rate clip for --infer.")
     parser.add_argument("--endpoint-m", type=float, help="Straight-line endpoint distance in metres.")
@@ -71,7 +71,8 @@ def main():
             report["sidewalk"] = run_sidewalk(video, out)
         else:
             with ZipFile(ROOT / "results.zip") as archive:
-                (out / "sidewalk.csv").write_bytes(archive.read("sidewalk.csv"))
+                for name in ("sidewalk.csv", "segmentation.png"):
+                    (out / name).write_bytes(archive.read(name))
                 report["sidewalk"] = json.loads(archive.read("sidewalk_run.json"))
     else:
         with ZipFile(ROOT / "results.zip") as archive:
