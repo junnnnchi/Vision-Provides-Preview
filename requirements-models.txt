@@ -1,0 +1,16 @@
+# Start with a compatible GPU build of PyTorch + torchvision.
+-r requirements.txt
+transformers>=5.0,<6
+huggingface_hub>=1.0
+trimesh
+einops
+imageio
+omegaconf
+evo
+e3nn
+moviepy==1.0.3
+plyfile
+pillow_heif
+safetensors
+pycolmap
+addict
