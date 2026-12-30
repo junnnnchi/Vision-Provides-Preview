@@ -7,7 +7,7 @@
 
 Explore one minute of wearable video. The [notebook](Walking_Analysis.ipynb) follows the clip from camera poses to a calibrated walking trajectory, interval speeds, visible sidewalk and speed changes around clutter transitions. To try it without a GPU or a model account, open it in Colab and select **Runtime → Run all**.
 
-![Walking trajectory, walking speed and environmental clutter across the sample minute. Markers show increases and decreases in clutter.](summary.png)
+![The path runs from left to right. Speed and clutter share a 60-second time axis. Clutter decreases at 13 and 53.75 seconds and increases at 51.25 seconds.](summary.png)
 
 ## What the example contains
 
